@@ -1,0 +1,16 @@
+# 统一 Spring Boot 版本到 2.7.x 并建立根聚合 pom
+
+本仓库原为 58 个相互独立的 Maven 模块，Spring Boot 版本碎片化（以 2.3.1.RELEASE 为主，该版本 OSS 支持已终止），且无根聚合 pom、4 个模块引用了缺失的 `kapcb-dependencies` parent。决定：新增根聚合 `pom.xml` 并补建 `kapcb-dependencies` BOM，将 54 个普通 Spring Boot 模块统一升级到 2.7.18，另 4 个 Spring Cloud Alibaba 模块（Seata×3 + Security-Auth2）保留在 Spring Boot 2.3.11 + Spring Cloud Hoxton 旧栈。
+
+## 考虑过的选项
+
+- **统一到 2.3.11.RELEASE**：几乎零风险，但 2.3.x 的 OSS 支持已于 2022-05 终止，不解决 EOL 风险。
+- **统一到 3.x + Java 17**：当时唯一受维护的主线，但需 `javax → jakarta` 大迁移并升级 JDK，改动面大，对教学仓库无收益。
+- **统一到 2.7.18**：2.x 最后一版、Java 8 兼容、迁移成本最低，故采用。
+
+## 后果
+
+- 4 个 Spring Cloud Alibaba 模块因 `spring-cloud-starter-netflix-hystrix` 自 Spring Cloud 2021.0.x 起被移除，无法随主体升级，保留在旧栈并标注「待专项升级」。
+- 54 个模块升级到 2.7.18 后，使用 springfox/Swagger2 的模块需注意 Spring Boot 2.6+ 的路径匹配策略变更（可设 `spring.mvc.pathmatch.matching-strategy=ant_path_matcher` 兼容）。
+- 构建验证暴露出 7 个历史遗留模块（半成品重构 / 缺失依赖 / 错误 import / JDK 内部类 / 损坏资源文件），暂无法编译，已从根聚合默认构建中排除并记录于 README：`code-generator`、`data-canal`、`data-mybatis`、`message-email`、`restful`、`springmvc`、`transaction-seata-order`。
+- 另修复了 2 个可修复的历史遗留模块：`springsecurity`（残留 git 冲突标记）、`business-seckill`（`com.itstyle`→`com.kapcb.ccc` 包名未改全 + 缺失 swagger import + 2.7 API 迁移）。
