@@ -1,4 +1,4 @@
-package com.itstyle.seckill.queue.delay.netty;
+package com.kapcb.ccc.queue.delay.netty;
 
 import io.netty.util.HashedWheelTimer;
 import io.netty.util.Timer;

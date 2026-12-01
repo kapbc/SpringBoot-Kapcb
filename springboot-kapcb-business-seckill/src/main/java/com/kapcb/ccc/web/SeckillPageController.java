@@ -1,11 +1,13 @@
 package com.kapcb.ccc.web;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import com.alibaba.fastjson.JSONObject;
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.Seckill;
-import com.itstyle.seckill.common.redis.RedisUtil;
-import com.itstyle.seckill.common.utils.HttpClient;
-import com.itstyle.seckill.queue.activemq.ActiveMQSender;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.Seckill;
+import com.kapcb.ccc.common.redis.RedisUtil;
+import com.kapcb.ccc.common.utils.HttpClient;
+import com.kapcb.ccc.queue.activemq.ActiveMQSender;
 import com.kapcb.ccc.common.utils.IPUtils;
 import com.kapcb.ccc.service.ISeckillService;
 import org.apache.activemq.command.ActiveMQQueue;

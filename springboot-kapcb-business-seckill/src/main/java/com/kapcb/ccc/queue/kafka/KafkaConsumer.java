@@ -1,8 +1,8 @@
 package com.kapcb.ccc.queue.kafka;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.enums.SeckillStatEnum;
-import com.itstyle.seckill.common.redis.RedisUtil;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.enums.SeckillStatEnum;
+import com.kapcb.ccc.common.redis.RedisUtil;
 import com.kapcb.ccc.common.webSocket.WebSocketServer;
 import com.kapcb.ccc.service.ISeckillService;
 import org.springframework.beans.factory.annotation.Autowired;

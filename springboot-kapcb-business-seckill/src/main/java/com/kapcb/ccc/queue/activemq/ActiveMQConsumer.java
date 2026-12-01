@@ -4,12 +4,13 @@ import com.kapcb.ccc.common.entity.Result;
 import com.kapcb.ccc.common.enums.SeckillStatEnum;
 import com.kapcb.ccc.common.redis.RedisUtil;
 import com.kapcb.ccc.common.webSocket.WebSocketServer;
+import com.kapcb.ccc.service.ISeckillService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ActiveMQConsumer<ISeckillService> {
+public class ActiveMQConsumer {
 	
 	@Autowired
 	private ISeckillService seckillService;

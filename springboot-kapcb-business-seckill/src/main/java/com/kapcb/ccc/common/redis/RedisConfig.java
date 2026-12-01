@@ -1,4 +1,4 @@
-package com.itstyle.seckill.common.redis;
+package com.kapcb.ccc.common.redis;
 
 import java.lang.reflect.Method;
 
@@ -51,7 +51,7 @@ public class RedisConfig extends CachingConfigurerSupport {
 	@SuppressWarnings("rawtypes")
 	@Bean
 	public CacheManager cacheManager(RedisTemplate redisTemplate) {
-		return new RedisCacheManager(redisTemplate);
+		return RedisCacheManager.create(redisTemplate.getConnectionFactory());
 	}
 
     @SuppressWarnings({ "rawtypes", "unchecked" })

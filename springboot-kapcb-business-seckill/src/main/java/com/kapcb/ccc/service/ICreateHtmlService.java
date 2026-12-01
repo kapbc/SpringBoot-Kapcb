@@ -1,6 +1,6 @@
 package com.kapcb.ccc.service;
 
-import com.itstyle.seckill.common.entity.Result;
+import com.kapcb.ccc.common.entity.Result;
 
 /**
  * 生成商品静态页

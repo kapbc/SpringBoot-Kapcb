@@ -1,8 +1,8 @@
 package com.kapcb.ccc.queue.delay.disruptor;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.enums.SeckillStatEnum;
-import com.itstyle.seckill.service.ISeckillService;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.enums.SeckillStatEnum;
+import com.kapcb.ccc.service.ISeckillService;
 import com.kapcb.ccc.common.config.SpringUtil;
 import com.lmax.disruptor.EventHandler;
 import org.slf4j.Logger;

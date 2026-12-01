@@ -1,6 +1,6 @@
 package com.kapcb.ccc.web;
 
-import com.itstyle.seckill.common.exception.RrException;
+import com.kapcb.ccc.common.exception.RrException;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.SuccessKilled;
-import com.itstyle.seckill.queue.disruptor.DisruptorUtil;
-import com.itstyle.seckill.queue.disruptor.SeckillEvent;
-import com.itstyle.seckill.queue.jvm.SeckillQueue;
-import com.itstyle.seckill.service.ISeckillService;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.SuccessKilled;
+import com.kapcb.ccc.queue.disruptor.DisruptorUtil;
+import com.kapcb.ccc.queue.disruptor.SeckillEvent;
+import com.kapcb.ccc.queue.jvm.SeckillQueue;
+import com.kapcb.ccc.service.ISeckillService;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -39,6 +39,7 @@ public class SeckillController {
 
     /**
      * 创建线程池  调整队列数 拒绝服务
+     * 注意：此处 static 线程池仅为演示多线程秒杀效果，生产环境应改用容器/配置化线程池并显式配置拒绝策略。
      */
     private static ThreadPoolExecutor executor = new ThreadPoolExecutor(corePoolSize, corePoolSize + 1, 10l, TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(1000));
@@ -87,7 +88,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -115,7 +116,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -143,7 +144,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -171,7 +172,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -199,7 +200,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -229,7 +230,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -264,7 +265,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }
@@ -291,7 +292,7 @@ public class SeckillController {
             Long seckillCount = seckillService.getSeckillCount(seckillId);
             LOGGER.info("一共秒杀出{}件商品", seckillCount);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.error("等待秒杀任务执行完成时被中断", e);
         }
         return Result.ok();
     }

@@ -1,6 +1,6 @@
 package com.kapcb.ccc.common.exception;
 
-import com.itstyle.seckill.common.entity.Result;
+import com.kapcb.ccc.common.entity.Result;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DuplicateKeyException;

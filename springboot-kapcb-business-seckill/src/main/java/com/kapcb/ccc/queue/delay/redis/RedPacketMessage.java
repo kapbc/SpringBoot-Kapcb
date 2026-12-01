@@ -1,4 +1,4 @@
-package com.itstyle.seckill.queue.delay.redis;
+package com.kapcb.ccc.queue.delay.redis;
 
 import java.io.Serializable;
 import java.time.Instant;

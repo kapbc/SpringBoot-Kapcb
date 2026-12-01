@@ -1,11 +1,11 @@
 package com.kapcb.ccc.web;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.redis.RedisUtil;
-import com.itstyle.seckill.common.utils.DoubleUtil;
-import com.itstyle.seckill.queue.delay.jvm.RedPacketMessage;
-import com.itstyle.seckill.queue.delay.jvm.RedPacketQueue;
-import com.itstyle.seckill.service.IRedPacketService;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.redis.RedisUtil;
+import com.kapcb.ccc.common.utils.DoubleUtil;
+import com.kapcb.ccc.queue.delay.jvm.RedPacketMessage;
+import com.kapcb.ccc.queue.delay.jvm.RedPacketQueue;
+import com.kapcb.ccc.service.IRedPacketService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.slf4j.Logger;

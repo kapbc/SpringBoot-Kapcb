@@ -1,8 +1,8 @@
-package com.itstyle.seckill.queue.jvm;
+package com.kapcb.ccc.queue.jvm;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import com.itstyle.seckill.common.entity.SuccessKilled;
+import com.kapcb.ccc.common.entity.SuccessKilled;
 /**
  * 秒杀队列(固定长度为100)
  * @author 科帮网 By https://blog.52itstyle.com

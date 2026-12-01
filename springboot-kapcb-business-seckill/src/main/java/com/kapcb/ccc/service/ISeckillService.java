@@ -2,8 +2,8 @@ package com.kapcb.ccc.service;
 
 import java.util.List;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.Seckill;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.Seckill;
 
 public interface ISeckillService {
 

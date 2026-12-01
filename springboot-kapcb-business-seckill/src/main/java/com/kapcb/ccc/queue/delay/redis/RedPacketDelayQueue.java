@@ -1,4 +1,4 @@
-package com.itstyle.seckill.queue.delay.redis;
+package com.kapcb.ccc.queue.delay.redis;
 
 import org.redisson.Redisson;
 import org.redisson.api.RBlockingQueue;

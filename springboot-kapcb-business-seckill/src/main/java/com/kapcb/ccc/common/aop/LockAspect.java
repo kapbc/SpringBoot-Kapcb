@@ -44,8 +44,7 @@ public class LockAspect {
 		try {
 			obj = joinPoint.proceed();
 		} catch (Throwable e) {
-			e.printStackTrace();
-			throw new RuntimeException();       
+			throw new RuntimeException(e);       
 		} finally{
 			lock.unlock();
 		}

@@ -1,12 +1,12 @@
 package com.kapcb.ccc.service.impl;
 
-import com.itstyle.seckill.common.dynamicquery.DynamicQuery;
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.SuccessKilled;
-import com.itstyle.seckill.common.enums.SeckillStatEnum;
-import com.itstyle.seckill.common.exception.RrException;
-import com.itstyle.seckill.distributedlock.redis.RedissLockUtil;
-import com.itstyle.seckill.service.ISeckillDistributedService;
+import com.kapcb.ccc.common.dynamicquery.DynamicQuery;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.SuccessKilled;
+import com.kapcb.ccc.common.enums.SeckillStatEnum;
+import com.kapcb.ccc.common.exception.RrException;
+import com.kapcb.ccc.distributedlock.redis.RedissLockUtil;
+import com.kapcb.ccc.service.ISeckillDistributedService;
 import com.kapcb.ccc.distributedlock.zookeeper.ZkLockUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

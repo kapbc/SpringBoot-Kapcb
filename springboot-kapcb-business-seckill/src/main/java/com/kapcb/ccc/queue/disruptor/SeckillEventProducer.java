@@ -1,4 +1,4 @@
-package com.itstyle.seckill.queue.disruptor;
+package com.kapcb.ccc.queue.disruptor;
 
 import com.lmax.disruptor.EventTranslatorVararg;
 import com.lmax.disruptor.RingBuffer;

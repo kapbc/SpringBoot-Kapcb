@@ -1,8 +1,10 @@
 package com.kapcb.ccc.web;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.redis.RedisUtil;
-import com.itstyle.seckill.queue.activemq.ActiveMQSender;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.redis.RedisUtil;
+import com.kapcb.ccc.queue.activemq.ActiveMQSender;
 import com.kapcb.ccc.queue.kafka.KafkaSender;
 import com.kapcb.ccc.queue.redis.RedisSender;
 import com.kapcb.ccc.service.ISeckillDistributedService;

@@ -1,8 +1,8 @@
 package com.kapcb.ccc.service.impl;
 
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.Seckill;
-import com.itstyle.seckill.service.ICreateHtmlService;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.Seckill;
+import com.kapcb.ccc.service.ICreateHtmlService;
 import com.kapcb.ccc.repository.SeckillRepository;
 import freemarker.template.Configuration;
 import freemarker.template.Template;

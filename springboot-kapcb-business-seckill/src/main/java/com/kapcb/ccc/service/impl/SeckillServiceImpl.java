@@ -1,12 +1,12 @@
 package com.kapcb.ccc.service.impl;
 
-import com.itstyle.seckill.common.dynamicquery.DynamicQuery;
-import com.itstyle.seckill.common.entity.Result;
-import com.itstyle.seckill.common.entity.Seckill;
-import com.itstyle.seckill.common.entity.SuccessKilled;
-import com.itstyle.seckill.common.enums.SeckillStatEnum;
-import com.itstyle.seckill.common.exception.RrException;
-import com.itstyle.seckill.service.ISeckillService;
+import com.kapcb.ccc.common.dynamicquery.DynamicQuery;
+import com.kapcb.ccc.common.entity.Result;
+import com.kapcb.ccc.common.entity.Seckill;
+import com.kapcb.ccc.common.entity.SuccessKilled;
+import com.kapcb.ccc.common.enums.SeckillStatEnum;
+import com.kapcb.ccc.common.exception.RrException;
+import com.kapcb.ccc.service.ISeckillService;
 import com.kapcb.ccc.common.aop.Servicelock;
 import com.kapcb.ccc.repository.SeckillRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +41,7 @@ public class SeckillServiceImpl implements ISeckillService {
 
     @Override
     public Seckill getById(long seckillId) {
-        return seckillRepository.findOne(seckillId);
+        return seckillRepository.findById(seckillId).orElse(null);
     }
 
     @Override
@@ -118,7 +118,7 @@ public class SeckillServiceImpl implements ISeckillService {
                 SuccessKilled killed = new SuccessKilled();
                 killed.setSeckillId(seckillId);
                 killed.setUserId(userId);
-                killed.setState(Short.parseShort(number + ""));
+                killed.setState((short) 0);
                 killed.setCreateTime(new Timestamp(System.currentTimeMillis()));
                 dynamicQuery.save(killed);
             } else {
@@ -146,7 +146,7 @@ public class SeckillServiceImpl implements ISeckillService {
             SuccessKilled killed = new SuccessKilled();
             killed.setSeckillId(seckillId);
             killed.setUserId(userId);
-            killed.setState(Short.parseShort(number + ""));
+            killed.setState((short) 0);
             killed.setCreateTime(new Timestamp(System.currentTimeMillis()));
             dynamicQuery.save(killed);
         } else {
@@ -206,7 +206,7 @@ public class SeckillServiceImpl implements ISeckillService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Result startSeckilDBOCC(long seckillId, long userId, long number) {
-        Seckill kill = seckillRepository.findOne(seckillId);
+        Seckill kill = seckillRepository.findById(seckillId).orElse(null);
         /**
          * 剩余的数量应该要大于等于秒杀的数量
          */
@@ -232,6 +232,8 @@ public class SeckillServiceImpl implements ISeckillService {
 
     @Override
     public Result startSeckilTemplate(long seckillId, long userId, long number) {
+        // 占位方法：原为演示 RedisTemplate 秒杀预留的入口，当前无调用方接入。
+        // 为避免臆造错误逻辑、破坏教学对比，保持空实现并返回 null。
         return null;
     }
 

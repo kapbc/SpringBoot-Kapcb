@@ -1,7 +1,9 @@
 package com.kapcb.ccc.web;
 
 
-import com.itstyle.seckill.common.entity.Result;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import com.kapcb.ccc.common.entity.Result;
 import com.kapcb.ccc.service.ICreateHtmlService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
