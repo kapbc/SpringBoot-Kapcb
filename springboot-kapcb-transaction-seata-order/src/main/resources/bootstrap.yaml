@@ -2,7 +2,7 @@ server:
   port: 9096
 spring:
   application:
-    name: SpringBoot-Transaction-Seata-Order
+    name: springboot-kapcb-transaction-seata-order
   cloud:
     nacos:
       password: naocs

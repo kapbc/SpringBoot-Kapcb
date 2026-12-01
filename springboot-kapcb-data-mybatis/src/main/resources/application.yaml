@@ -2,7 +2,7 @@ server:
   port: 8081
 spring:
   application:
-    name: SpringBoot-Data-MyBatis
+    name: springboot-kapcb-data-mybatis
   profiles:
     active: dev
 

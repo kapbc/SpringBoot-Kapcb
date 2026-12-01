@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- scan 配置文件如果发生改变，将会被重新加载  scanPeriod 检测间隔时间-->
 <configuration scan="true" scanPeriod="60 seconds" debug="false">
-    <contextName>SpringBoot-Business-Seckill</contextName>
+    <contextName>springboot-kapcb-business-seckill</contextName>
     <include resource="org/springframework/boot/logging/logback/base.xml"/>
     <!-- 普通日志 -->
     <appender name="INFO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">

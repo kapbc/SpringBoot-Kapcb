@@ -2,4 +2,4 @@ server:
   port: 8080
 spring:
   application:
-    name: SpringBoot-Api-Swagger2
+    name: springboot-kapcb-api-swagger2

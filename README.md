@@ -44,29 +44,108 @@
 
 ### # 4、项目简介
 
-| 内容                               | demo名称                                                     |
-| ---------------------------------- | ------------------------------------------------------------ |
-| `Spring Boot`配置文件              | `springboot-kapcb-config-yml`<br/>`springboot-kapcb-config-path` |
-| `Spring Boot`自动配置              | `springboot-kapcb-config-autoconfig`                         |
-| `Spring Boot`整合`JDBC`            | `springboot-kapcb-jdbc`                                      |
-| `Spring Boot`与日志                | `springboot-kapcb-log`                                       |
-| `Spring Boot`整合`Druid`           | `springboot-kapcb-druid`                                     |
-| `Spring Boot`整合`MyBatis`注解版   | `springboot-kapcb-mybatis-annotation`                        |
-| `Spring Boot`整合`MyBatis`配置版   | `springboot-kapcb-mybatis`                                   |
-| `Spring Boot`整合`SpringMVC`       | `springboot-kapcb-springmvc`                                 |
-| `Spring Boot`整合`Restful API`     | `springboot-kapcb-restful`                                   |
-| `Spring Boot`自定义场景启动器      | `springboot-kapcb-customize-starter`                         |
-| `Spring Boot`与缓存                | `springboot-kapcb-cache`                                     |
-| `Spring Boot`整合`Redis`           | `springboot-kapcb-redis`                                     |
-| `Spring Boot`整合`RabbitMQ`        | `springboot-kapcb-amqp`                                      |
-| `Spring Boot`整合`ElasticSearch`   | `springboot-kapcb-elasticsearch`                             |
-| `Spring Boot`与异步任务            | `springboot-kapcb-async-task`                                |
-| `Spring Boot`与定时任务            | `springboot-kapcb-scheduled-task`                            |
-| `Spring Boot`与邮件任务            | `springboot-kapcb-mail-task`                                 |
-| `Spring Boot`整合`Spring Security` | `springboot-kapcb-springsecurity`                            |
-|                                    |                                                              |
+本仓库共 **58 个独立 Maven 模块**（另有 1 个依赖管理 BOM `kapcb-dependencies`），由根聚合 `pom.xml` 统一管理。主体模块已统一到 **Spring Boot 2.7.18 / Java 8**。
 
+#### 基础与配置
 
+| 内容 | demo 名称 |
+| ---- | --------- |
+| 配置文件 | `springboot-kapcb-config-yml`、`springboot-kapcb-config-path` |
+| 自动配置 | `springboot-kapcb-config-autoconfig`、`springboot-kapcb-config-autoconfigurationimportselector` |
+| 自定义场景启动器 | `springboot-kapcb-customize-starter` |
+| 日志 | `springboot-kapcb-log` |
 
-### # 5、后期计划
+#### 数据访问
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| JDBC | `springboot-kapcb-jdbc` |
+| Druid | `springboot-kapcb-druid` |
+| MyBatis 配置版 | `springboot-kapcb-mybatis`、`springboot-kapcb-data-mybatis` |
+| MyBatis 注解版 | `springboot-kapcb-mybatis-annotation`、`springboot-kapcb-data-mybatis-annotation` |
+| MyBatis 动态 SQL | `springboot-kapcb-data-mybatis-dynamic` |
+| MyBatis-Plus | `springboot-kapcb-data-mybatisplus` |
+| 多数据源 | `springboot-kapcb-data-multipledatasources` |
+| Canal | `springboot-kapcb-data-canal` |
+
+#### 缓存与消息中间件
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| 缓存 | `springboot-kapcb-cache` |
+| Redis | `springboot-kapcb-redis`、`springboot-kapcb-cache-redis`、`springboot-kapcb-middleware-redis` |
+| RabbitMQ | `springboot-kapcb-amqp-rabbit-producer`、`springboot-kapcb-amqp-rabbit-comsumer` |
+| Elasticsearch | `springboot-kapcb-elasticsearch`、`springboot-kapcb-search-elasticsearch` |
+
+#### Web 与通信
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| SpringMVC | `springboot-kapcb-springmvc` |
+| Restful API | `springboot-kapcb-restful` |
+| 参数校验 | `springboot-kapcb-params-validation` |
+| WebFlux | `springboot-kapcb-model-webflux` |
+| 网关 | `springboot-kapcb-network-gateway` |
+| WebSocket | `springboot-kapcb-websocket`、`springboot-kapcb-im-websocket`、`springboot-kapcb-im-websocket-stomp`、`springboot-kapcb-im-netty-websocket` |
+| WebJar | `springboot-kapcb-web-webjar` |
+| Swagger2 | `springboot-kapcb-api-swagger2` |
+| Knife4j | `springboot-kapcb-api-knife4j` |
+
+#### 任务调度与异步
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| 异步任务 | `springboot-kapcb-async-task`、`springboot-kapcb-async-asyncselecct`、`springboot-kapcb-async-batchasyncsynchronization` |
+| 定时任务 | `springboot-kapcb-scheduled-task` |
+| Quartz | `springboot-kapcb-quartz` |
+| xxl-job | `springboot-kapcb-job-xxljob` |
+| 邮件任务 | `springboot-kapcb-mail-task`、`springboot-kapcb-message-email` |
+
+#### 安全
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| Spring Security | `springboot-kapcb-security`、`springboot-kapcb-springsecurity` |
+
+#### 分布式 / 微服务（旧技术栈，待专项升级）
+
+> 以下模块保留在 Spring Boot 2.3.x + Spring Cloud Hoxton 旧栈（`kapcb-dependencies` BOM 管理），因 Hystrix 已从 Spring Cloud 2021 起移除等原因未随主体升级，详见 `docs/adr/0001-unify-spring-boot-to-2.7.md`。
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| Seata 分布式事务 | `springboot-kapcb-transaction-seata-agg`、`springboot-kapcb-transaction-seata-account`、`springboot-kapcb-transaction-seata-order` |
+| Shiro | `springboot-kapcb-security-shiro` |
+| Spring Cloud Alibaba（OAuth2 演示） | `springboot-kapcb-security-auth2` |
+
+#### 业务 Demo 与其他
+
+| 内容 | demo 名称 |
+| ---- | --------- |
+| 秒杀（多方案对比） | `springboot-kapcb-business-seckill` |
+| 代码生成器 | `springboot-kapcb-code-generator`、`springboot-kapcb-generator-template` |
+| Excel | `springboot-kapcb-excel-easyexcel` |
+| Dubbo | `springboot-kapcb-dubbo-interface`、`springboot-kapcb-dubbo-provider`、`springboot-kapcb-dubbo-consumer` |
+
+#### 构建
+
+```bash
+# 在仓库根目录一次性构建全部可编译模块（依赖 Maven 3.x + JDK 8）
+mvn -DskipTests install
+```
+
+### # 5、已知遗留问题（暂从默认构建中排除）
+
+以下 7 个模块存在历史遗留问题（多为 2021 年冻结时未完成的「包名重构」或缺失依赖），暂无法编译，已从根聚合 `pom.xml` 的默认构建中排除。修复后把对应 `<module>` 加回即可：
+
+| 模块 | 原因 |
+| ---- | ---- |
+| `springboot-kapcb-code-generator` | renren-generator 半成品重构：残留 `io.renren` 包名、缺失 mybatis/pagehelper/fastjson/velocity 等依赖、`ColumnEntity` 类重复 |
+| `springboot-kapcb-data-canal` | 缺失 Canal 客户端依赖、错误 import `com.oracle.jrockit.jfr` |
+| `springboot-kapcb-data-mybatis` | Lombok 与显式构造器冲突（`UserVO` 重复构造器） |
+| `springboot-kapcb-message-email` | `asString(Object)` API 变更 |
+| `springboot-kapcb-restful` | import 已移除的 JDK 内部类 `com.sun.org.apache.regexp.internal` |
+| `springboot-kapcb-springmvc` | 资源文件损坏（maven-resources-plugin 解析失败） |
+| `springboot-kapcb-transaction-seata-order` | Lombok 与显式构造器冲突（`OrderMainPO` 重复构造器） |
+
+### # 6、后期计划
 雨打梨花深闭门,孤负青春,虚负青春!

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.kapcb.ccc</groupId>
-    <artifactId>SpringBoot-Network-Gateway</artifactId>
+    <artifactId>springboot-kapcb-network-gateway</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <dependencies>
@@ -13,7 +13,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>2.3.9.RELEASE</version>
+            <version>2.7.18</version>
         </dependency>
              
     </dependencies>

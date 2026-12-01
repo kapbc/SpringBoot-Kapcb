@@ -2,7 +2,7 @@ server:
   port: 8081
 spring:
   application:
-    name: SpringBoot-Data-Canal
+    name: springboot-kapcb-data-canal
   datasource:
     username: root
     password: 123456

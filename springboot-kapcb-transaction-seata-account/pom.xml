@@ -8,10 +8,11 @@
         <groupId>com.kapcb.ccc</groupId>
         <artifactId>kapcb-dependencies</artifactId>
         <version>1.0-SNAPSHOT</version>
+        <relativePath>../kapcb-dependencies/pom.xml</relativePath>
     </parent>
 
     <groupId>com.kapcb.ccc</groupId>
-    <artifactId>SpringBoot-Transaction-Seata-Account</artifactId>
+    <artifactId>springboot-kapcb-transaction-seata-account</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

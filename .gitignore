@@ -107,3 +107,5 @@ build/
 log
 */log
 **/log
+.openidea/
+.workbuddy/
