@@ -6,10 +6,10 @@
  * 版权所有，侵权必究！
  */
 
-package io.renren.config;
+package com.kapcb.ccc.config;
 
-import io.renren.dao.*;
-import io.renren.utils.RRException;
+import com.kapcb.ccc.dao.*;
+import com.kapcb.ccc.utils.RRException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

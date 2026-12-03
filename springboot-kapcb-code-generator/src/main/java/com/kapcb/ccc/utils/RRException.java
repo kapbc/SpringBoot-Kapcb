@@ -1,4 +1,4 @@
-package io.renren.utils;
+package com.kapcb.ccc.utils;
 
 /**
  * 自定义异常

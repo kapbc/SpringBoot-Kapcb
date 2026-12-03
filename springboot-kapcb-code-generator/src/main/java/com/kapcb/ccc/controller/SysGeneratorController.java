@@ -6,12 +6,12 @@
  * 版权所有，侵权必究！
  */
 
-package io.renren.controller;
+package com.kapcb.ccc.controller;
 
-import io.renren.service.SysGeneratorService;
-import io.renren.utils.PageUtils;
-import io.renren.utils.Query;
-import io.renren.utils.R;
+import com.kapcb.ccc.service.SysGeneratorService;
+import com.kapcb.ccc.utils.PageUtils;
+import com.kapcb.ccc.utils.Query;
+import com.kapcb.ccc.utils.R;
 import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;

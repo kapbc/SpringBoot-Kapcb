@@ -1,4 +1,4 @@
-package io.renren.utils;
+package com.kapcb.ccc.utils;
 
 import java.io.Serializable;
 import java.util.List;

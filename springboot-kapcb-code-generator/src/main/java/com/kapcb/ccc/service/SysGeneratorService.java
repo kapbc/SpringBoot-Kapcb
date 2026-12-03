@@ -6,14 +6,14 @@
  * 版权所有，侵权必究！
  */
 
-package io.renren.service;
+package com.kapcb.ccc.service;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import io.renren.dao.GeneratorDao;
-import io.renren.utils.GenUtils;
-import io.renren.utils.PageUtils;
-import io.renren.utils.Query;
+import com.kapcb.ccc.dao.GeneratorDao;
+import com.kapcb.ccc.utils.GenUtils;
+import com.kapcb.ccc.utils.PageUtils;
+import com.kapcb.ccc.utils.Query;
 import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

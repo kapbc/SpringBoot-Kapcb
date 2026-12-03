@@ -1,4 +1,4 @@
-package io.renren.dao;
+package com.kapcb.ccc.dao;
 
 import org.apache.ibatis.annotations.Mapper;
 

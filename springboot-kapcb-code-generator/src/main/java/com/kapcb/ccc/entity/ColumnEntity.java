@@ -1,4 +1,4 @@
-package io.renren.entity;
+package com.kapcb.ccc.entity;
 
 /**
  * 列的属性
