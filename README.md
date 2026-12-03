@@ -129,23 +129,23 @@
 #### 构建
 
 ```bash
-# 在仓库根目录一次性构建全部可编译模块（依赖 Maven 3.x + JDK 8）
+# 在仓库根目录一次性构建全部 58 个模块（依赖 Maven 3.x + JDK 8）
 mvn -DskipTests install
 ```
 
-### # 5、已知遗留问题（暂从默认构建中排除）
+### # 5、历史遗留问题修复记录
 
-以下 7 个模块存在历史遗留问题（多为 2021 年冻结时未完成的「包名重构」或缺失依赖），暂无法编译，已从根聚合 `pom.xml` 的默认构建中排除。修复后把对应 `<module>` 加回即可：
+以下 7 个模块曾因 2021 年冻结时的历史遗留问题（半成品重构 / 缺失依赖 / 错误 import / Lombok 构造器冲突 / JDK 内部类 / 资源文件编码）无法编译，现已全部修复并重新纳入根聚合默认构建：
 
-| 模块 | 原因 |
-| ---- | ---- |
-| `springboot-kapcb-code-generator` | renren-generator 半成品重构：残留 `io.renren` 包名、缺失 mybatis/pagehelper/fastjson/velocity 等依赖、`ColumnEntity` 类重复 |
-| `springboot-kapcb-data-canal` | 缺失 Canal 客户端依赖、错误 import `com.oracle.jrockit.jfr` |
-| `springboot-kapcb-data-mybatis` | Lombok 与显式构造器冲突（`UserVO` 重复构造器） |
-| `springboot-kapcb-message-email` | `asString(Object)` API 变更 |
-| `springboot-kapcb-restful` | import 已移除的 JDK 内部类 `com.sun.org.apache.regexp.internal` |
-| `springboot-kapcb-springmvc` | 资源文件损坏（maven-resources-plugin 解析失败） |
-| `springboot-kapcb-transaction-seata-order` | Lombok 与显式构造器冲突（`OrderMainPO` 重复构造器） |
+| 模块 | 原问题 | 修复方式 |
+| ---- | ---- | ---- |
+| `springboot-kapcb-code-generator` | renren-generator 半成品重构（`io.renren` 包名残留、`ColumnEntity` 类重复、缺依赖） | 删重复 `entity.java`、包名改为 `com.kapcb.ccc`、补 mybatis/pagehelper/fastjson/velocity 等依赖 |
+| `springboot-kapcb-data-canal` | 错误 import `com.oracle.jrockit.jfr`、缺 `@EnableCanalClient` 依赖、`UNITY_SCHEMA/TABLE` 常量未定义 | 改 import、删冗余注解（手动配置已就绪）、补常量 |
+| `springboot-kapcb-data-mybatis` | Lombok `@NoArgsConstructor` 与 `@AllArgsConstructor` 冲突（空类） | 删 `@AllArgsConstructor` |
+| `springboot-kapcb-message-email` | `asString(Object)` 单参方法缺失 | 补单参重载 |
+| `springboot-kapcb-restful` | import 已移除的 JDK 内部类 `com.sun.org.apache.regexp.internal` | 删 import |
+| `springboot-kapcb-springmvc` | 资源文件 GBK 编码导致 maven-resources-plugin 解析失败 | 转 UTF-8 |
+| `springboot-kapcb-transaction-seata-order` | Lombok 构造器冲突 + 带点目录 `com.kapcb.ccc` | 删 `@NoArgsConstructor`、`git mv` 修正为 `com/kapcb/ccc` |
 
 ### # 6、后期计划
 雨打梨花深闭门,孤负青春,虚负青春!

@@ -42,4 +42,11 @@ public class CanalConstants {
      */
     public static final String DEFAULT_TABLE_SPLIT = "\\.";
 
+    /**
+     * 通用事件（无具体表信息）兜底使用的统一库名与表名
+     */
+    public static final String UNITY_SCHEMA = "unity";
+
+    public static final String UNITY_TABLE = "unity";
+
 }

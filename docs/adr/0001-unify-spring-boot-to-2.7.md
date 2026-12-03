@@ -12,5 +12,5 @@
 
 - 4 个 Spring Cloud Alibaba 模块因 `spring-cloud-starter-netflix-hystrix` 自 Spring Cloud 2021.0.x 起被移除，无法随主体升级，保留在旧栈并标注「待专项升级」。
 - 54 个模块升级到 2.7.18 后，使用 springfox/Swagger2 的模块需注意 Spring Boot 2.6+ 的路径匹配策略变更（可设 `spring.mvc.pathmatch.matching-strategy=ant_path_matcher` 兼容）。
-- 构建验证暴露出 7 个历史遗留模块（半成品重构 / 缺失依赖 / 错误 import / JDK 内部类 / 损坏资源文件），暂无法编译，已从根聚合默认构建中排除并记录于 README：`code-generator`、`data-canal`、`data-mybatis`、`message-email`、`restful`、`springmvc`、`transaction-seata-order`。
+- 构建验证曾暴露出 7 个历史遗留模块（半成品重构 / 缺失依赖 / 错误 import / JDK 内部类 / 损坏资源文件）无法编译，已在后续提交中全部修复并重新纳入根聚合默认构建（详见 README「历史遗留问题修复记录」）：`code-generator`、`data-canal`、`data-mybatis`、`message-email`、`restful`、`springmvc`、`transaction-seata-order`。
 - 另修复了 2 个可修复的历史遗留模块：`springsecurity`（残留 git 冲突标记）、`business-seckill`（`com.itstyle`→`com.kapcb.ccc` 包名未改全 + 缺失 swagger import + 2.7 API 迁移）。

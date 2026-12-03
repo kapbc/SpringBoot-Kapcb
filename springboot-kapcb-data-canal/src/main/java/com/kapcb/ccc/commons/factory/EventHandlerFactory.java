@@ -2,6 +2,7 @@ package com.kapcb.ccc.commons.factory;
 
 import com.alibaba.otter.canal.protocol.CanalEntry;
 import com.kapcb.ccc.commons.constants.CanalConstants;
+import com.kapcb.ccc.commons.event.TableInfo;
 import com.kapcb.ccc.service.IEventHandler;
 import lombok.extern.slf4j.Slf4j;
 

@@ -67,6 +67,10 @@ public class StringToolUtil {
         }
     }
 
+    public static String asString(Object object) {
+        return asString(object, Integer.MAX_VALUE);
+    }
+
     public static String asString(Object object, int maxLength) {
         if (isNull(object)) {
             return null;

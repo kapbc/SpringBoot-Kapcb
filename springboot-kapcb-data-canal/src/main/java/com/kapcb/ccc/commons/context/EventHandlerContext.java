@@ -1,7 +1,7 @@
 package com.kapcb.ccc.commons.context;
 
 import com.kapcb.ccc.service.IEventHandler;
-import com.oracle.jrockit.jfr.EventInfo;
+import com.kapcb.ccc.commons.event.EventInfo;
 
 /**
  * <a>Title: EventHandlerContext </a>

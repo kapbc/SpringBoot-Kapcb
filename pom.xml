@@ -16,19 +16,6 @@
     <name>SpringBoot-Kapcb</name>
     <description>Spring Boot 学习笔记与 Demo 集合（58 个独立模块）</description>
 
-    <!--
-      以下 7 个模块因历史遗留问题（半成品重构 / 缺失依赖 / 错误 import / JDK 内部类 / 损坏资源文件）暂无法编译，
-      已从默认构建中排除。详见 README「已知遗留问题」与 docs/adr/0001-unify-spring-boot-to-2.7.md。
-      需要修复并重新纳入时，把对应 <module> 加回即可：
-        springboot-kapcb-code-generator
-        springboot-kapcb-data-canal
-        springboot-kapcb-data-mybatis
-        springboot-kapcb-message-email
-        springboot-kapcb-restful
-        springboot-kapcb-springmvc
-        springboot-kapcb-transaction-seata-order
-    -->
-
     <modules>
         <module>kapcb-dependencies</module>
         <module>springboot-kapcb-amqp-rabbit-comsumer</module>
@@ -41,12 +28,15 @@
         <module>springboot-kapcb-business-seckill</module>
         <module>springboot-kapcb-cache</module>
         <module>springboot-kapcb-cache-redis</module>
+        <module>springboot-kapcb-code-generator</module>
         <module>springboot-kapcb-config-autoconfig</module>
         <module>springboot-kapcb-config-autoconfigurationimportselector</module>
         <module>springboot-kapcb-config-path</module>
         <module>springboot-kapcb-config-yml</module>
         <module>springboot-kapcb-customize-starter</module>
+        <module>springboot-kapcb-data-canal</module>
         <module>springboot-kapcb-data-multipledatasources</module>
+        <module>springboot-kapcb-data-mybatis</module>
         <module>springboot-kapcb-data-mybatis-annotation</module>
         <module>springboot-kapcb-data-mybatis-dynamic</module>
         <module>springboot-kapcb-data-mybatisplus</module>
@@ -64,6 +54,7 @@
         <module>springboot-kapcb-job-xxljob</module>
         <module>springboot-kapcb-log</module>
         <module>springboot-kapcb-mail-task</module>
+        <module>springboot-kapcb-message-email</module>
         <module>springboot-kapcb-middleware-redis</module>
         <module>springboot-kapcb-model-webflux</module>
         <module>springboot-kapcb-mybatis</module>
@@ -72,14 +63,17 @@
         <module>springboot-kapcb-params-validation</module>
         <module>springboot-kapcb-quartz</module>
         <module>springboot-kapcb-redis</module>
+        <module>springboot-kapcb-restful</module>
         <module>springboot-kapcb-scheduled-task</module>
         <module>springboot-kapcb-search-elasticsearch</module>
         <module>springboot-kapcb-security</module>
         <module>springboot-kapcb-security-auth2</module>
         <module>springboot-kapcb-security-shiro</module>
+        <module>springboot-kapcb-springmvc</module>
         <module>springboot-kapcb-springsecurity</module>
         <module>springboot-kapcb-transaction-seata-account</module>
         <module>springboot-kapcb-transaction-seata-agg</module>
+        <module>springboot-kapcb-transaction-seata-order</module>
         <module>springboot-kapcb-web-webjar</module>
         <module>springboot-kapcb-websocket</module>
     </modules>

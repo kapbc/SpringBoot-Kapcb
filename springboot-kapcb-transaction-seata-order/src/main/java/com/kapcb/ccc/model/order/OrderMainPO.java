@@ -3,7 +3,6 @@ package com.kapcb.ccc.model.order;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
@@ -17,7 +16,6 @@ import java.io.Serializable;
  * @date 2021/9/17 21:49
  */
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
 public class OrderMainPO implements Serializable {

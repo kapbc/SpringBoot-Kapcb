@@ -15,7 +15,6 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
  * @date 2021/3/6 9:24
  */
 @SpringBootApplication
-@EnableCanalClient
 public class CanalApplication {
 
     public static void main(String[] args) {
