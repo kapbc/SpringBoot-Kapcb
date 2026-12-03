@@ -5,10 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <!--
-      依赖管理 BOM：为沿用旧技术栈的分布式/微服务 demo 模块提供统一版本管理。
-      这些模块（Seata×3 + Shiro）原引用一个缺失的 kapcb-dependencies parent，
-      此处补建，保持 Spring Boot 2.3.x + Spring Cloud Hoxton + Spring Cloud Alibaba 2.2.x 旧栈，
-      不随主体升级到 2.7.x（见 docs/adr/0001-unify-spring-boot-to-2.7.md）。
+      依赖管理 BOM：为微服务 demo 模块（Seata×3 + Shiro + Auth2）提供统一版本管理。
+      已随主体升级到 Spring Boot 2.7.18 + Spring Cloud 2021.0.x + Spring Cloud Alibaba 2021.0.x，
+      与其余模块保持同一主线（见 docs/adr/0001-unify-spring-boot-to-2.7.md）。
     -->
     <groupId>com.kapcb.ccc</groupId>
     <artifactId>kapcb-dependencies</artifactId>
@@ -16,12 +15,11 @@
     <packaging>pom</packaging>
 
     <properties>
-        <spring-boot.version>2.3.11.RELEASE</spring-boot.version>
-        <spring-cloud.version>Hoxton.SR12</spring-cloud.version>
-        <spring-cloud-alibaba.version>2.2.9.RELEASE</spring-cloud-alibaba.version>
-        <mybatis-plus.version>3.4.3.4</mybatis-plus.version>
-        <shardingsphere.version>4.1.1</shardingsphere.version>
-        <seata.version>1.4.2</seata.version>
+        <spring-boot.version>2.7.18</spring-boot.version>
+        <spring-cloud.version>2021.0.9</spring-cloud.version>
+        <spring-cloud-alibaba.version>2021.0.6.0</spring-cloud-alibaba.version>
+        <mybatis-plus.version>3.5.3.2</mybatis-plus.version>
+        <seata.version>1.6.1</seata.version>
     </properties>
 
     <dependencyManagement>
@@ -51,21 +49,6 @@
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-boot-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-jdbc-core</artifactId>
-                <version>${shardingsphere.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-jdbc-spring-boot-starter</artifactId>
-                <version>${shardingsphere.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-transaction-base-seata-at</artifactId>
-                <version>${shardingsphere.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.seata</groupId>

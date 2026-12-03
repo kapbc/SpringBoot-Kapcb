@@ -107,9 +107,9 @@
 | ---- | --------- |
 | Spring Security | `springboot-kapcb-security`、`springboot-kapcb-springsecurity` |
 
-#### 分布式 / 微服务（旧技术栈，待专项升级）
+#### 分布式 / 微服务
 
-> 以下模块保留在 Spring Boot 2.3.x + Spring Cloud Hoxton 旧栈（`kapcb-dependencies` BOM 管理），因 Hystrix 已从 Spring Cloud 2021 起移除等原因未随主体升级，详见 `docs/adr/0001-unify-spring-boot-to-2.7.md`。
+> 以下模块由 `kapcb-dependencies` BOM 统一管理，已随主体升级到 Spring Boot 2.7.18 + Spring Cloud 2021.0.9 + Spring Cloud Alibaba 2021.0.6.0（Seata 1.6.1、MyBatis-Plus 3.5.3.2），详见 `docs/adr/0001-unify-spring-boot-to-2.7.md`。
 
 | 内容 | demo 名称 |
 | ---- | --------- |
